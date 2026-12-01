@@ -1,0 +1,8 @@
+{
+  "name": "tooling-standards-dev",
+  "owner": { "name": "Missing Bits" },
+  "description": "Development marketplace for the tooling-standards plugin",
+  "plugins": [
+    { "name": "tooling-standards", "source": "./", "description": "Standards for working with developer tools" }
+  ]
+}
