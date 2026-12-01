@@ -19,11 +19,11 @@ Read the reference for the area you are touching before you write config:
 | Tasks | File tasks in `mise-tasks/` or `.mise/tasks/`, never `[tasks]` in `mise.toml`; groups name the thing, tasks the action; arguments and flags through `#USAGE` headers | [reference/tasks.md](reference/tasks.md) |
 | Windows and global tasks | On Windows shared code sits outside the task tree; machine-wide tasks live in the global config | [reference/windows-and-global-tasks.md](reference/windows-and-global-tasks.md) |
 
-## Python projects
+## Projects that use uv
 
-mise pins `uv`. uv owns the Python interpreter and the virtual
-environment, so neither goes into a mise config (no `python`, no
-`_.python.venv`). The python-standards plugin owns this rule.
+mise pins `uv`, and uv owns the Python interpreter and the virtual
+environment, so neither goes into the mise config (no `python`, no
+`_.python.venv`).
 
 ## Common mistakes
 
