@@ -41,6 +41,8 @@ Place a new task by these rules:
   Thing first, then action, so `api:check` and not `check:api`.
 - Use the same action words across groups and projects: `setup`,
   `check`, `lint`, `test`, `update`, `backup`, `restore`, `list`, `stop`.
+  When none of them fits, pick one new word and use it in every group
+  that has the action.
 - A top-level task with a bare action name runs that action in every
   group: `check` depends on `api:check` and `web:check`.
 - Use `_default` when the group is itself the main action and its tasks
@@ -50,7 +52,9 @@ Place a new task by these rules:
   `test:integration`, not `test-integration`. A single hyphenated task
   stays flat.
 - A task that only lists values (`db:list`) is quiet and prints one
-  value per line, so completions and other tasks can read it.
+  value per line, so completions and other tasks can read it. A list
+  task that prints a table for people offers that plain form behind a
+  flag (`server:list --names`), and completions call it with the flag.
 - Keep names at three levels or fewer (`db:setup:seed`).
 
 ```
@@ -90,8 +94,18 @@ export_report "$usage_environment" "${usage_color:-false}"
   `"${usage_region:-}"`.
 - `env=` gives a flag or an argument its default from a variable
   (`#USAGE arg "[region]" env="DEFAULT_REGION"`); a value on the command line
-  wins. Set a shared default in `[env]` in `mise.toml`; a person sets or
-  overrides it in `mise.local.toml`.
+  wins. Keep a shared default in one place: either `[env]` in
+  `mise.toml`, or the task code (`"${APP_PORT:-4000}"`). A person sets
+  or overrides it in `mise.local.toml`.
+- `default=` gives an optional argument a fixed default, and `choices`
+  limits the accepted values. mise rejects any other value before the
+  task runs, so the task needs no check of its own:
+
+  ```bash
+  #USAGE arg "[level]" default="patch" help="Which part to raise" {
+  #USAGE   choices "patch" "minor"
+  #USAGE }
+  ```
 - `complete` takes its candidates from a command, usually a quiet list
   task. It works once mise's shell completion is loaded. Which tool
   answers the TAB depends on the completion script:
