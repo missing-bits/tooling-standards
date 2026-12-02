@@ -55,6 +55,9 @@ Place a new task by these rules:
   value per line, so completions and other tasks can read it. A list
   task that prints a table for people offers that plain form behind a
   flag (`server:list --names`), and completions call it with the flag.
+- Any task whose output a command or a completion reads is quiet
+  (`#MISE quiet=true`), whether it lists, computes or changes something,
+  so callers do not have to pass `-q`.
 - Keep names at three levels or fewer (`db:setup:seed`).
 
 ```
@@ -121,7 +124,8 @@ export_report "$usage_environment" "${usage_color:-false}"
   `mise completion bash | grep -c __complete_word__`. On 0, upgrade mise
   and regenerate the script, or add `usage = "latest"` to `[tools]` (the
   project's or the global config) and confirm with `usage --version`
-  inside the project.
+  inside the project. Remove the entry again once the check is not 0 for
+  everyone who works on the project.
 - `{{config_root}}` expands only in headers. In the script body use
   `$MISE_CONFIG_ROOT` or `$MISE_PROJECT_ROOT`; both point at the project
   root.

@@ -16,6 +16,11 @@ Pick the source in this order, taking the first one that has the tool:
    shell's process sees the shim; one terminal app could not follow the
    working directory of a shell installed through mise.
 
+To see where a tool is declared, run `mise ls <tool>`: an active version
+shows the config file that asks for it. A version with no file beside
+it is installed but not declared anywhere that applies here, so do not
+take it for a global declaration.
+
 A tool from an ecosystem backend needs that ecosystem's runtime to run
 (`npm:` needs `node`), so pin the runtime in the same `[tools]` block,
 with a comment when nothing else in the project uses it. Otherwise the
