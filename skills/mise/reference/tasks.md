@@ -83,7 +83,7 @@ parsing:
 #USAGE arg "<environment>" help="Environment name"
 #USAGE flag "--dry-run" help="Print what would be written"
 #USAGE flag "--color" negate="--no-color" env="REPORT_COLOR" help="Colour the output"
-#USAGE complete "environment" run="mise run -q report:environments"
+#USAGE complete "environment" run="mise run report:environments"
 set -euo pipefail
 source "$MISE_CONFIG_ROOT/mise-tasks/lib/report.sh"
 export_report "$usage_environment" "${usage_color:-false}"
@@ -108,6 +108,14 @@ export_report "$usage_environment" "${usage_color:-false}"
   #USAGE arg "[level]" default="patch" help="Which part to raise" {
   #USAGE   choices "patch" "minor"
   #USAGE }
+  ```
+- `validate=` checks a value that `choices` cannot list, such as a number
+  range, and `validate_error=` is the message for a value outside it
+  (verified on mise 2026.12.0). The value is a string, so convert it; a
+  value that does not convert is rejected too, with mise's own error:
+
+  ```bash
+  #USAGE arg "<number>" validate="int(value) >= 1 && int(value) <= 99" validate_error="must be 1 to 99"
   ```
 - `complete` takes its candidates from a command, usually a quiet list
   task. It works once mise's shell completion is loaded. Which tool

@@ -11,7 +11,8 @@ Released versions of this plugin, newest first.
   tool, and `mise x --` for tools an MCP or editor config starts.
 - `mise` skill: every task whose output a command reads is quiet,
   `mise ls <tool>` to see where a tool is declared, and when to remove
-  `usage` from a project again.
+  `usage` from a project again; `validate=` for number ranges in
+  `#USAGE` arguments.
 
 ## 0.1.1 — 2026-12-01
 

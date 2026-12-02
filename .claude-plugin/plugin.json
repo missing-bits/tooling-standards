@@ -1,7 +1,7 @@
 {
   "name": "tooling-standards",
   "description": "Standards for working with developer tools",
-  "version": "0.2.0-dev.2.mise-quiet-and-sources",
+  "version": "0.2.0-dev.3.mise-quiet-and-sources",
   "author": { "name": "Missing Bits (Jacek Nakonieczny)" },
   "license": "MIT",
   "keywords": ["mise", "tooling", "standards"]
