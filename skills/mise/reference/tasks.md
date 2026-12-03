@@ -41,6 +41,8 @@ Place a new task by these rules:
   Thing first, then action, so `api:check` and not `check:api`.
 - Use the same action words across groups and projects: `setup`,
   `check`, `lint`, `test`, `update`, `backup`, `restore`, `list`, `stop`.
+  When none of them fits, pick one new word and use it in every group
+  that has the action.
 - A top-level task with a bare action name runs that action in every
   group: `check` depends on `api:check` and `web:check`.
 - Use `_default` when the group is itself the main action and its tasks
@@ -50,7 +52,12 @@ Place a new task by these rules:
   `test:integration`, not `test-integration`. A single hyphenated task
   stays flat.
 - A task that only lists values (`db:list`) is quiet and prints one
-  value per line, so completions and other tasks can read it.
+  value per line, so completions and other tasks can read it. A list
+  task that prints a table for people offers that plain form behind a
+  flag (`server:list --names`), and completions call it with the flag.
+- Any task whose output a command or a completion reads is quiet
+  (`#MISE quiet=true`), whether it lists, computes or changes something,
+  so callers do not have to pass `-q`.
 - Keep names at three levels or fewer (`db:setup:seed`).
 
 ```
@@ -76,7 +83,7 @@ parsing:
 #USAGE arg "<environment>" help="Environment name"
 #USAGE flag "--dry-run" help="Print what would be written"
 #USAGE flag "--color" negate="--no-color" env="REPORT_COLOR" help="Colour the output"
-#USAGE complete "environment" run="mise run -q report:environments"
+#USAGE complete "environment" run="mise run report:environments"
 set -euo pipefail
 source "$MISE_CONFIG_ROOT/mise-tasks/lib/report.sh"
 export_report "$usage_environment" "${usage_color:-false}"
@@ -90,8 +97,26 @@ export_report "$usage_environment" "${usage_color:-false}"
   `"${usage_region:-}"`.
 - `env=` gives a flag or an argument its default from a variable
   (`#USAGE arg "[region]" env="DEFAULT_REGION"`); a value on the command line
-  wins. Set a shared default in `[env]` in `mise.toml`; a person sets or
-  overrides it in `mise.local.toml`.
+  wins. Keep a shared default in one place: either `[env]` in
+  `mise.toml`, or the task code (`"${APP_PORT:-4000}"`). A person sets
+  or overrides it in `mise.local.toml`.
+- `default=` gives an optional argument a fixed default, and `choices`
+  limits the accepted values. mise rejects any other value before the
+  task runs, so the task needs no check of its own:
+
+  ```bash
+  #USAGE arg "[level]" default="patch" help="Which part to raise" {
+  #USAGE   choices "patch" "minor"
+  #USAGE }
+  ```
+- `validate=` checks a value that `choices` cannot list, such as a number
+  range, and `validate_error=` is the message for a value outside it
+  (verified on mise 2026.12.0). The value is a string, so convert it; a
+  value that does not convert is rejected too, with mise's own error:
+
+  ```bash
+  #USAGE arg "<number>" validate="int(value) >= 1 && int(value) <= 99" validate_error="must be 1 to 99"
+  ```
 - `complete` takes its candidates from a command, usually a quiet list
   task. It works once mise's shell completion is loaded. Which tool
   answers the TAB depends on the completion script:
@@ -107,7 +132,19 @@ export_report "$usage_environment" "${usage_color:-false}"
   `mise completion bash | grep -c __complete_word__`. On 0, upgrade mise
   and regenerate the script, or add `usage = "latest"` to `[tools]` (the
   project's or the global config) and confirm with `usage --version`
-  inside the project.
+  inside the project. Remove the entry again once the check is not 0 for
+  everyone who works on the project.
+- Header lines that several tasks repeat go in one `.kdl` file inside the
+  task tree, written without the `#USAGE` prefix, and each task includes
+  it. The path is relative to the task file:
+
+  ```bash
+  #USAGE include file="../lib/host.kdl"
+  ```
+
+  When the file is missing, mise only warns (`-q` hides the warning), the
+  task still runs, and its `#USAGE` values arrive empty. Check
+  `mise run <task> --help` after moving either file.
 - `{{config_root}}` expands only in headers. In the script body use
   `$MISE_CONFIG_ROOT` or `$MISE_PROJECT_ROOT`; both point at the project
   root.

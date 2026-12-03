@@ -2,6 +2,20 @@
 
 Released versions of this plugin, newest first.
 
+## 0.2.0 — 2026-12-03
+
+- `mise` skill: exact pins for a language runtime the build depends on,
+  `default=` and `choices` in `#USAGE` arguments, shared defaults in
+  `[env]` or in the task code, new action words, and list tasks with a
+  machine-readable flag; the runtime pinned beside an ecosystem-backend
+  tool, and `mise x --` for tools an MCP or editor config starts.
+- `mise` skill: every task whose output a command reads is quiet,
+  `mise ls <tool>` to see where a tool is declared, and when to remove
+  `usage` from a project again; `validate=` for number ranges in
+  `#USAGE` arguments.
+- `mise` skill: `mise x --` for scripts outside an activated shell, and
+  `#USAGE include` for header lines shared by several tasks.
+
 ## 0.1.1 — 2026-12-01
 
 - `mise` skill: tool installation and backend choice, version pinning,
