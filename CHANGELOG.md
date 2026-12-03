@@ -2,7 +2,7 @@
 
 Released versions of this plugin, newest first.
 
-## Unreleased
+## 0.2.0 — 2026-12-03
 
 - `mise` skill: exact pins for a language runtime the build depends on,
   `default=` and `choices` in `#USAGE` arguments, shared defaults in
