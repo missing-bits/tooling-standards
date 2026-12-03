@@ -37,6 +37,11 @@ every start:
 { "command": "mise", "args": ["x", "--", "playwright-mcp"] }
 ```
 
+A script that runs where mise is not activated (CI, an agent's shell)
+starts its tools the same way, `mise x -- <command>`, which also gives
+it the project's `[env]`. Never hardcode a path under mise's `installs`
+directory.
+
 Backend options (`allow_builds`, `trust_policy_excludes`,
 `allow_low_downloads`) are added only when an install needs them, each
 with a comment saying why:

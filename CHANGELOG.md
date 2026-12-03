@@ -13,6 +13,8 @@ Released versions of this plugin, newest first.
   `mise ls <tool>` to see where a tool is declared, and when to remove
   `usage` from a project again; `validate=` for number ranges in
   `#USAGE` arguments.
+- `mise` skill: `mise x --` for scripts outside an activated shell, and
+  `#USAGE include` for header lines shared by several tasks.
 
 ## 0.1.1 — 2026-12-01
 

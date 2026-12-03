@@ -134,6 +134,17 @@ export_report "$usage_environment" "${usage_color:-false}"
   project's or the global config) and confirm with `usage --version`
   inside the project. Remove the entry again once the check is not 0 for
   everyone who works on the project.
+- Header lines that several tasks repeat go in one `.kdl` file inside the
+  task tree, written without the `#USAGE` prefix, and each task includes
+  it. The path is relative to the task file:
+
+  ```bash
+  #USAGE include file="../lib/host.kdl"
+  ```
+
+  When the file is missing, mise only warns (`-q` hides the warning), the
+  task still runs, and its `#USAGE` values arrive empty. Check
+  `mise run <task> --help` after moving either file.
 - `{{config_root}}` expands only in headers. In the script body use
   `$MISE_CONFIG_ROOT` or `$MISE_PROJECT_ROOT`; both point at the project
   root.
