@@ -2,6 +2,12 @@
 
 Released versions of this plugin, newest first.
 
+## Unreleased
+
+- `mise` skill: the pinning example no longer shows a prefix pin for a
+  build runtime (`node` is pinned exactly), and `#MISE confirm="…"` for
+  tasks that ask before running, such as deploy.
+
 ## 0.2.0 — 2026-12-03
 
 - `mise` skill: exact pins for a language runtime the build depends on,
