@@ -90,8 +90,10 @@ export_report "$usage_environment" "${usage_color:-false}"
 ```
 
 - `#MISE` fields in use: `description`, `depends=[…]`, `dir=` (the
-  working directory) and `quiet=true` (for tasks whose output another
-  command reads).
+  working directory), `quiet=true` (for tasks whose output another
+  command reads) and `confirm="…"` (a Yes/No prompt after `depends`, for
+  tasks like deploy; with nobody to answer the task fails unless run
+  with `--yes`).
 - Values arrive as `$usage_<name>`. An optional argument or flag that
   was not given leaves its variable unset, so under `set -u` write
   `"${usage_region:-}"`.
