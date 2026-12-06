@@ -7,6 +7,11 @@ Released versions of this plugin, newest first.
 - `mise` skill: the pinning example no longer shows a prefix pin for a
   build runtime (`node` is pinned exactly), and `#MISE confirm="…"` for
   tasks that ask before running, such as deploy.
+- `mise` skill: task names keep an extension that mise does not treat as
+  a script extension, and `deploy.sh` beside `deploy/` works only without
+  `_default`; `[task_config] includes` replaces the default task
+  directories; `.toml` files in the task tree load as tasks; and
+  `depends=["*:check"]` for a bare-action task.
 
 ## 0.2.0 — 2026-12-03
 

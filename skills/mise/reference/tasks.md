@@ -10,12 +10,17 @@ project, and for Windows, see
 
 - A task is an executable file. A subdirectory makes a group:
   `deploy/push` runs as `deploy:push`.
-- A group's own task is either `deploy/_default` or a file named after
-  the group next to its directory (`deploy.sh` beside `deploy/`). Both
-  run as `deploy`; an extension is never part of the task name.
+- A group's own task is `deploy/_default`. A file named after the group
+  next to its directory (`deploy.sh` beside `deploy/`) also runs as
+  `deploy`, but only when there is no `_default`: with both, `deploy.sh`
+  stays a separate task. Use one form per group.
+- mise drops a script extension (`.sh`, `.py`, `.js`, `.ps1`) from the
+  task name and keeps any other (`gen.proto` stays `gen.proto`).
 - Shared shell code is a non-executable file, since mise registers only
   executable files as tasks (on Windows it must sit outside the task
-  tree instead). Where it lives depends on who uses it:
+  tree instead). A `.toml` file in the task tree is not a helper either:
+  mise loads it as TOML tasks. Where shared code lives depends on who
+  uses it:
   - only tasks use it: a `lib/` directory inside the task tree, either
     one group's (`deploy/lib/`) or a top-level `mise-tasks/lib/`;
   - scripts that run without mise use it too (on a remote host, or
@@ -28,9 +33,11 @@ project, and for Windows, see
   - one task directory at the root with a subdirectory per app
     (`mise-tasks/api/check` runs as `api:check`);
   - task directories next to the apps, listed in
-    `[task_config] includes`. Tasks from all included directories share
-    one namespace and run from the repo root, and a later directory
-    silently replaces a task of the same name, so keep the names unique.
+    `[task_config] includes`. The list replaces the default task
+    directories, so add `mise-tasks` to it if the root still has tasks
+    there. Tasks from all included directories share one namespace and run
+    from the repo root, and a later directory in the list silently
+    replaces a task of the same name, so keep the names unique.
 
 ## Naming and structure
 
@@ -44,7 +51,8 @@ Place a new task by these rules:
   When none of them fits, pick one new word and use it in every group
   that has the action.
 - A top-level task with a bare action name runs that action in every
-  group: `check` depends on `api:check` and `web:check`.
+  group: `check` depends on `api:check` and `web:check`, or on every
+  group at once with `#MISE depends=["*:check"]`.
 - Use `_default` when the group is itself the main action and its tasks
   are variants or companions: `server` with `server:stop`, `db:setup`
   with `db:setup:seed`.
