@@ -2,8 +2,11 @@
 
 Released versions of this plugin, newest first.
 
-## 0.2.1 — 2026-12-06
+## Unreleased
 
+- `mise` skill: check a mise fact against the official docs before stating
+  it as certain, test it when the docs are silent, and say what could
+  not be verified.
 - `mise` skill: the pinning example no longer shows a prefix pin for a
   build runtime (`node` is pinned exactly), and `#MISE confirm="…"` for
   tasks that ask before running, such as deploy.

@@ -25,6 +25,19 @@ mise pins `uv`, and uv owns the Python interpreter and the virtual
 environment, so neither goes into the mise config (no `python`, no
 `_.python.venv`).
 
+## Verifying mise facts
+
+Before you state anything about mise as certain (a config key, a
+default, a precedence rule, a command's behaviour), check it against the
+official docs at https://mise.jdx.dev. Fetch the page; do not answer
+from memory, since mise changes fast.
+
+- When the docs are silent or ambiguous, try it in a throwaway
+  directory with the real `mise`.
+- What you could not verify, say so instead of presenting it as fact.
+- A fact you write into a reference gets the mise version that
+  confirmed it, as `validate=` does ("verified on mise 2026.12.0").
+
 ## Common mistakes
 
 | Mistake | Fix |
