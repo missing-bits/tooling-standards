@@ -2,7 +2,7 @@
 
 Released versions of this plugin, newest first.
 
-## Unreleased
+## 0.3.0 — 2026-12-06
 
 - `mise` skill: check a mise fact against the official docs before stating
   it as certain, test it when the docs are silent, and say what could
