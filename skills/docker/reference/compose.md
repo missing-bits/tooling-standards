@@ -5,7 +5,7 @@ come from the official documentation, read 2026-12-07.
 
 ## Project name
 
-Set the top-level `name:` in the Compose file (`name: shop`). It sets the
+Set the top-level `name:` in the Compose file (`name: myapp`). It sets the
 project name, which prefixes the containers and networks Compose creates.
 
 ## Required variables
@@ -26,7 +26,7 @@ The trap: a missing value also stops `config`, `ps`, `logs` and `down`. To
 remove a project without the value, name it and pass no `-f`:
 
 ```sh
-docker compose -p shop down
+docker compose -p myapp down
 ```
 
 ## Several files

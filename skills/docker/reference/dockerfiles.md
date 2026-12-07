@@ -28,8 +28,8 @@ with a checksum, then run it.
 
 Versions of tools you fetch by version (downloaded binaries, mise-installed
 tools) follow the [mise skill](../../mise/SKILL.md); apt packages stay as they
-are. This is deliberately looser than the `FROM` tag rule: helper tools may take
-patch releases, and `latest` needs a comment with the reason.
+are. This is deliberately looser than the `FROM` tag rule: helper tools follow
+mise's prefix pin, and `latest` needs a comment with the reason.
 
 ## Permissions after COPY
 
@@ -40,6 +40,8 @@ yields owner-only files that a non-root user cannot read. Set modes on the
 ```dockerfile
 COPY --chmod=a+rX src/ /app/
 ```
+
+A directory copy such as this one was not tested.
 
 Octal modes need syntax 1.2, symbolic modes such as `a+rX` need 1.14 (docs).
 The flag requires BuildKit and does not work on Windows containers (docs);

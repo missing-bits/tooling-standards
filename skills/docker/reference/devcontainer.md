@@ -2,22 +2,18 @@
 
 Behaviour below was confirmed with Dev Containers CLI 0.89.0 and 0.91.0 and
 Docker 29.9.3. Points marked "docs" come from the official documentation, read
-2026-12-07.
+2026-12-07. The `common-utils` sudoers default was read from its source, not run.
 
 ## Rebuild
 
-After any change under `.devcontainer/`, run "Rebuild Container". VS Code does
-not rebuild by itself (docs).
+After a change to `devcontainer.json` or to any Dockerfile, Compose file or
+Feature it uses, run "Rebuild Container". VS Code does not rebuild by itself
+(docs, which do not name Features).
 
 ## Compose services
 
 `overrideCommand` defaults to `true` for an image or a Dockerfile and to
 `false` for Compose (docs).
-
-Keep `customizations` in `devcontainer.json` even when Compose builds the
-image with `build:`. The CLI adds them to the image's `devcontainer.metadata`
-label; a plain `docker compose build` does not. The VS Code extension was not
-tested.
 
 ## Users and volumes
 
