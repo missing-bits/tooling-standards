@@ -39,6 +39,7 @@ reason. Use digests only where a project requires them.
 | A specific version tag is enough | The stricter [tag rule](#image-tags) above |
 | A development password may have a default (`${DB_PASSWORD:-postgres}`) | A required value uses `${VAR:?message}`; a password never has a default |
 | Image size and multi-stage rules | They bind production images, not a development container |
+| Prefer `develop.watch` over bind mounts | A development container works on bind-mounted code, since you edit inside it; `develop.watch` suits a service that only runs the code |
 | Run as non-root | Not enough: passwordless sudo passes that rule and still gives root |
 | One `Dockerfile` for development and production when possible | Two Dockerfiles or two stages are equally fine |
 | `.dockerignore` goes "alongside the Dockerfile" | Docker reads it from the build context root, which differs when the Dockerfile is elsewhere; a `<Dockerfile>.dockerignore` beside the Dockerfile takes precedence |
