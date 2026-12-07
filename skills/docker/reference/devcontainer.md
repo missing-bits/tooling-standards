@@ -32,7 +32,7 @@ image lacks, it comes up owned by root and a non-root user cannot write. Create
 the directory in the image, owned by the user:
 
 ```dockerfile
-RUN mkdir -p /home/dev/.cache && chown dev:dev /home/dev/.cache
+RUN mkdir -p /opt/cache && chown dev:dev /opt/cache
 ```
 
 ## Features
@@ -42,6 +42,9 @@ folder, named after the Feature `id`, and is referenced by a path relative to
 `devcontainer.json`; absolute paths are not allowed (docs, not tested).
 
 ## Risks
+
+A development container is one you work inside, on mounted code, with a shell
+or an agent. A production image or a development database is not one.
 
 This section binds every development container, whether `devcontainer.json`
 or Compose alone starts it, and whether or not an agent runs in it today. Six
