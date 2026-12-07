@@ -8,6 +8,7 @@ once there is real practice to record.
 | Skill | Scope |
 |---|---|
 | `mise` | installing tools and choosing a backend, version pinning, env and hooks, file-based tasks |
+| `docker` | image tags, Dockerfile and Compose traps, devcontainers, development-container risks |
 
 ## Install
 

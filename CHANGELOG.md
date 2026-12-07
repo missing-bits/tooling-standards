@@ -2,6 +2,29 @@
 
 Released versions of this plugin, newest first.
 
+## 0.3.0 — 2026-12-07
+
+- New `docker` skill, a complement to Docker's `docker-skills` plugin:
+  image tags, Dockerfile and Compose traps, devcontainers and
+  development-container risks.
+- `mise` skill: a `0.x` tool is pinned to its minor prefix by default.
+- `mise` skill: an action may name a task group when its things have no
+  other tasks (`update:claude:plugins`).
+
+## 0.2.2 — 2026-12-06
+
+- `mise` skill: check a mise fact against the official docs before stating
+  it as certain, test it when the docs are silent, and say what could
+  not be verified.
+- `mise` skill: the pinning example no longer shows a prefix pin for a
+  build runtime (`node` is pinned exactly), and `#MISE confirm="…"` for
+  tasks that ask before running, such as deploy.
+- `mise` skill: task names keep an extension that mise does not treat as
+  a script extension, and `deploy.sh` beside `deploy/` works only without
+  `_default`; `[task_config] includes` replaces the default task
+  directories; `.toml` files in the task tree load as tasks; and
+  `depends=["*:check"]` for a bare-action task.
+
 ## 0.2.0 — 2026-12-03
 
 - `mise` skill: exact pins for a language runtime the build depends on,

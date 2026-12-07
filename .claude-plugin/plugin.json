@@ -1,8 +1,8 @@
 {
   "name": "tooling-standards",
   "description": "Standards for working with developer tools",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": { "name": "Missing Bits (Jacek Nakonieczny)" },
   "license": "MIT",
-  "keywords": ["mise", "tooling", "standards"]
+  "keywords": ["mise", "docker", "tooling", "standards"]
 }
