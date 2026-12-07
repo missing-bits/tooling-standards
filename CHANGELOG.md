@@ -2,6 +2,12 @@
 
 Released versions of this plugin, newest first.
 
+## Unreleased
+
+- New `docker` skill, a complement to Docker's `docker-skills` plugin:
+  image tags, Dockerfile and Compose traps, devcontainers and
+  development-container risks.
+
 ## 0.2.2 — 2026-12-06
 
 - `mise` skill: check a mise fact against the official docs before stating

@@ -4,5 +4,5 @@
   "version": "0.2.2",
   "author": { "name": "Missing Bits (Jacek Nakonieczny)" },
   "license": "MIT",
-  "keywords": ["mise", "tooling", "standards"]
+  "keywords": ["mise", "docker", "tooling", "standards"]
 }
