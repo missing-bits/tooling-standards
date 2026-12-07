@@ -2,7 +2,7 @@
 
 Released versions of this plugin, newest first.
 
-## Unreleased
+## 0.3.0 — 2026-12-07
 
 - New `docker` skill, a complement to Docker's `docker-skills` plugin:
   image tags, Dockerfile and Compose traps, devcontainers and
