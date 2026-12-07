@@ -8,6 +8,8 @@ Released versions of this plugin, newest first.
   image tags, Dockerfile and Compose traps, devcontainers and
   development-container risks.
 - `mise` skill: a `0.x` tool is pinned to its minor prefix by default.
+- `mise` skill: an action may name a task group when its things have no
+  other tasks (`update:claude:plugins`).
 
 ## 0.2.2 — 2026-12-06
 

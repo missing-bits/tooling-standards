@@ -29,7 +29,8 @@ with a checksum, then run it.
 Versions of tools you fetch by version (downloaded binaries, mise-installed
 tools) follow the [mise skill](../../mise/SKILL.md); apt packages stay as they
 are. This is deliberately looser than the `FROM` tag rule: helper tools follow
-mise's prefix pin, and `latest` needs a comment with the reason.
+mise's prefix pin, and `latest` needs a comment with the reason. A runtime the
+build depends on is pinned exactly, as the mise skill says.
 
 ## Permissions after COPY
 

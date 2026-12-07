@@ -46,6 +46,10 @@ Place a new task by these rules:
 - A group names the thing acted on (an app, a target, a resource) and
   the task names the action: `api:check`, `db:backup`, `deploy:push`.
   Thing first, then action, so `api:check` and not `check:api`.
+  Exception: when the things have no other tasks, the action may be the
+  group, and deeper levels narrow the target: `update:env`,
+  `update:claude`, `update:claude:plugins`. Once a thing gets a second
+  action, name it thing first.
 - Use the same action words across groups and projects: `setup`,
   `check`, `lint`, `test`, `update`, `backup`, `restore`, `list`, `stop`.
   When none of them fits, pick one new word and use it in every group
