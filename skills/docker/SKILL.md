@@ -15,7 +15,7 @@ Read the reference for the area you are touching before you write config:
 | Dockerfiles | Check downloads, pin sources, set modes on `COPY`, re-check `.dockerignore` after layout changes, separate development and production images | [reference/dockerfiles.md](reference/dockerfiles.md) |
 | Compose | Set `name:`, require values with `${VAR:?message}`, and know what several `-f` files, `env_file` and shared volumes do | [reference/compose.md](reference/compose.md) |
 | Devcontainers | Rebuild after changes under `.devcontainer/`; watch Compose defaults, volume ownership and local Features | [reference/devcontainer.md](reference/devcontainer.md) |
-| Development-container risks | In a development container only (not a production image or a development database), whether `devcontainer.json` or Compose starts it: warn and ask before adding a risk such as passwordless sudo or the Docker socket | [reference/devcontainer.md](reference/devcontainer.md#risks) |
+| Development-container risks | In a development container only (not a production image or a development database), whether `devcontainer.json` or Compose starts it: read the rules before adding, or when you find, passwordless sudo, `network_mode: host`, mounted cloud credentials, a disabled browser sandbox, the Docker socket or a hand-wired SSH agent | [reference/devcontainer.md](reference/devcontainer.md#risks) |
 
 ## docker-skills
 
