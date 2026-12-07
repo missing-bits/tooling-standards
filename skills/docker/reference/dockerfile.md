@@ -26,8 +26,9 @@ commit with `--checksum=<commit SHA>` (docs, not tested).
 Never pipe an unchecked download into a shell (`curl | sh`). Fetch the script
 with a checksum, then run it.
 
-Tool versions inside the image follow the [mise skill](../../mise/SKILL.md).
-That is deliberately looser than the `FROM` tag rule: helper tools may take
+Versions of tools you fetch by version (downloaded binaries, mise-installed
+tools) follow the [mise skill](../../mise/SKILL.md); apt packages stay as they
+are. This is deliberately looser than the `FROM` tag rule: helper tools may take
 patch releases, and `latest` needs a comment with the reason.
 
 ## Permissions after COPY
