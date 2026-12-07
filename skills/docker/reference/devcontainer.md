@@ -43,15 +43,18 @@ A development container is one you work inside, on mounted code, with a shell
 or an agent. A production image or a development database is not one.
 
 This section binds every development container, whether `devcontainer.json`
-or Compose alone starts it, and whether or not an agent runs in it today. Six
-things count as risks:
+or Compose alone starts it, and whether or not an agent runs in it today. These
+count as risks:
 
 - passwordless sudo;
 - `network_mode: host`;
 - mounted cloud credentials, read-only included;
 - a disabled browser sandbox;
 - the Docker socket;
-- a hand-wired SSH agent.
+- a hand-wired SSH agent;
+- privileged mode (`privileged: true` in Compose or `devcontainer.json`,
+  `--privileged` on `docker run`): all kernel capabilities, all host devices
+  and no default seccomp or AppArmor profile (docs).
 
 Before adding one, say what it allows and ask. An accepted risk gets a comment
 with the reason beside it:
