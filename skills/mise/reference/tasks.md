@@ -106,6 +106,16 @@ export_report "$usage_environment" "${usage_color:-false}"
   command reads) and `confirm="…"` (a Yes/No prompt after `depends`, for
   tasks like deploy; with nobody to answer the task fails unless run
   with `--yes`).
+- A task that only passes flags to another CLI declares no flag of its
+  own. One variadic argument takes them all, so the caller writes no
+  `--` (verified on mise 2026.12.4):
+
+  ```bash
+  #USAGE arg "[cli_args]..." help="Flags of `<cli> <cmd>`" double_dash="automatic"
+  exec <cli> <cmd> "$@"
+  ```
+
+  `mise run <task> -- --help` hands `--help` to the task, not to mise.
 - Values arrive as `$usage_<name>`. An optional argument or flag that
   was not given leaves its variable unset, so under `set -u` write
   `"${usage_region:-}"`.
