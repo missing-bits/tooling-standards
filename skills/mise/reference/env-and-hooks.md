@@ -13,6 +13,17 @@
   *.local.*
   !*.example
   ```
+- `required` makes mise fail when a variable has no value; a process
+  variable or a later file such as `mise.local.toml` supplies it
+  (verified on mise 2026.12.4). Put it where the need is:
+  - in `[env]` (`REGION = { required = true }`) when the whole project
+    fails without the value: `mise run`, `exec`, `env` and `set` all
+    stop;
+  - in the `env` of the one task that needs it, as a file-task header
+    (`#MISE env={DEPLOY_TOKEN={required=true}}`), with the value in the
+    developer's `mise.local.toml`. Only that task fails. A secret that
+    one task needs does not belong in `[env]`, where it would block
+    every `mise run`.
 - Load a `.env` file with `[env] _.file = ".env"`. Never write a secret
   into `mise.toml`.
 - Before writing a secret or token into a file (`mise.local.toml`,
