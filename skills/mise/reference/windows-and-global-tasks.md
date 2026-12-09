@@ -11,6 +11,14 @@ were called from. A global task that works on the current project needs
 backups), not about one project. They show up next to a project's own
 tasks, so keep their names clear of project task names.
 
+In a global task `$MISE_CONFIG_ROOT` points at `~`, not at
+`~/.config/mise`, so the `$MISE_CONFIG_ROOT/mise-tasks/lib/…` path from
+[tasks.md](tasks.md) finds nothing. Load shared code relative to the
+task file instead: `source "$(dirname "$0")/../lib/x.sh"` for a task one
+directory below `lib/`. A symlink to a single task file keeps `../lib`
+beside the link; a symlink to a whole directory moves it beside the
+target (verified on mise 2026.12.4).
+
 ## Windows
 
 - Windows has no executable bit: every `.ps1` and `.cmd` file in the
