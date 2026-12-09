@@ -2,6 +2,16 @@
 
 Released versions of this plugin, newest first.
 
+## Unreleased
+
+- `mise` skill: a global task runs in `~` unless it sets
+  `#MISE dir="{{cwd}}"`, and loads shared code relative to its own file
+  because `$MISE_CONFIG_ROOT` points at `~` there.
+- `mise` skill: a task that forwards flags to another CLI takes them
+  through one `[cli_args]...` argument instead of redeclaring each flag.
+- `mise` skill: `required` goes in `[env]` when the whole project needs
+  the value, and in a task's own `env` when only that task does.
+
 ## 0.3.0 — 2026-12-07
 
 - New `docker` skill, a complement to Docker's `docker-skills` plugin:
