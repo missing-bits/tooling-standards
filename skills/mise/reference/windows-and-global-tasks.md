@@ -4,8 +4,10 @@ Everything in [tasks.md](tasks.md) applies. This file lists what differs.
 
 ## Global tasks
 
-File tasks in the global config directory (`~/.config/mise/tasks/`) run
-from any directory. Use them for tasks about the machine (updates,
+File tasks in the global config directory (`~/.config/mise/tasks/`) are
+available from any directory, but run in `~`, not in the directory they
+were called from. A global task that works on the current project needs
+`#MISE dir="{{cwd}}"` (verified on mise 2026.12.4). Use them for tasks about the machine (updates,
 backups), not about one project. They show up next to a project's own
 tasks, so keep their names clear of project task names.
 
